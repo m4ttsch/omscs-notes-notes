@@ -74,7 +74,7 @@ We can measure the bandwidth of a covert channel in terms of the number of bits 
   * This takes 10ms + 100 $\mu\text{s}$ = 10.1 ms
 * The average time to transfer a bit (assuming the string has equal number of 0 and 1) is (10.1 + .1)/2 ms = 5.1 ms. This is about **200 bits/sec**.
 
-For a storage channel (file does not exist vs. access denied example from previous) we wil need to estimate the system call time, the number of calls required, and time overhead associated with context switch.
+For a storage channel (file does not exist vs. access denied example from previous) we will need to estimate the system call time, the number of calls required, and time overhead associated with context switch.
 
 ### Noise
 
