@@ -7,7 +7,7 @@ lecture: applications-video
 
 # Applications Videos
 
-## Multimedia Applications: A Perspecitve From the Network
+## Multimedia Applications: A Perspective From the Network
 
 So why are we choosing to talk about multimedia applications?
 

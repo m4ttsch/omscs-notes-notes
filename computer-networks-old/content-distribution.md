@@ -369,7 +369,7 @@ A consistent hash function, such as [SHA-1](https://en.wikipedia.org/wiki/SHA-1)
 
 In the case of nodes, the ID might be a hash of the IP address. In the case of keys, the ID might just be the hash of the key.
 
-The question now is how to map the key IDs to the node IDs, so we know which nodes are responsbile for resolving the lookups for a particular key.
+The question now is how to map the key IDs to the node IDs, so we know which nodes are responsible for resolving the lookups for a particular key.
 
 The idea in chord is that a key is stored at its successor which is the node with the next highest ID.
 

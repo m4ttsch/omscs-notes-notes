@@ -133,7 +133,7 @@ There are other users which are not explicitly given in a user or group. We also
 
 ## Setuid\(\) and Access Control
 
-A user U's processes will run with their user-id. If a user wants to update their password, the executable that updates their password in /etc/passwd cannot be run with their user-id, because their user-id doesn't have the right permissions to modify the /etc/passwd file. Executable files can have a **setuid** bit that lets the user-id change to the owner of the executable file, escalating the priveleges. There is an explicit call **setuid\(\)** that can be used to modify privileges. There is a **setgid** bit to set the group ID.
+A user U's processes will run with their user-id. If a user wants to update their password, the executable that updates their password in /etc/passwd cannot be run with their user-id, because their user-id doesn't have the right permissions to modify the /etc/passwd file. Executable files can have a **setuid** bit that lets the user-id change to the owner of the executable file, escalating the privileges. There is an explicit call **setuid\(\)** that can be used to modify privileges. There is a **setgid** bit to set the group ID.
 
 There are different types of user-ids for a process.
 
@@ -191,7 +191,7 @@ You can put code inside a `doPrivileged` block to limit stack introspection. Wit
 
 Hydra is a system that uses C-lists for security.
 
-A capability is an element of a C-list. It is unique, unforgeable, and sharable handle for object O. There was a 64 bit object id + 16 bits of generic rights + 8 bits of auxilliary rights.
+A capability is an element of a C-list. It is unique, unforgeable, and sharable handle for object O. There was a 64 bit object id + 16 bits of generic rights + 8 bits of auxiliary rights.
 
 The capability for O has associated access rights that define how holder of a capability can access O. The hydra kernel was based on capabilities.
 

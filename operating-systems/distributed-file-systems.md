@@ -89,7 +89,7 @@ Keeping the cached portions of the file consistent with the server's representat
 
 For example, two clients may cache the same portion of file. If one client modifies their local portion, and sends the update to the file server, how does the other client become aware of those changes?
 
-For client/server systems, these coherence mechanisms may be trigged in different ways. For example, the mechanism may be triggered on demand any time a client tries to access a file, or it may be triggered periodically, or it may triggered when a client tries to open a file. In addition, the coherence mechanisms may be driven by the client or the server.
+For client/server systems, these coherence mechanisms may be triggered in different ways. For example, the mechanism may be triggered on demand any time a client tries to access a file, or it may be triggered periodically, or it may be triggered when a client tries to open a file. In addition, the coherence mechanisms may be driven by the client or the server.
 
 ## File Sharing Semantics in DFS
 ### Single Node, UNIX
