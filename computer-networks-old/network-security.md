@@ -246,7 +246,7 @@ This is the reason why each AS signs a path attestation with not only its own AS
 
 Unfortunately, path attestation does not prevent against all types of attacks. If an AS fails to advertise a route or a route withdrawal, there is no way for the path attestation to prevent that.
 
-Path attestation can also not defend agains certain types of replay attacks, such as a premature re-advertisement of a withdrawn route.
+Path attestation can also not defend against certain types of replay attacks, such as a premature re-advertisement of a withdrawn route.
 
 Finally, there is no way to guarantee that the data traffic actually travels along the advertised AS path, which is a significant weakness of BGP that has yet to be solved by any routing protocol.
 

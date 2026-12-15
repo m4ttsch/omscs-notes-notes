@@ -212,7 +212,7 @@ Source: P1:L6 MAC slides | Other MAC models
 
 
 
-Examples of BLP model classfications are High, Medium, and Low.
+Examples of BLP model classifications are High, Medium, and Low.
 
 <details>
 <summary>Answer</summary>  False. Examples are Top Secret, Secret, Confidential.

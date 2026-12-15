@@ -1836,7 +1836,7 @@ $$
 
 ### Conditional Expectation
 
-If we can compute the conditional pdf/pmf $f(y|x)$, then we can compute the **conditional expection** of $Y$ given $X = x$ as the following:
+If we can compute the conditional pdf/pmf $f(y|x)$, then we can compute the **conditional expectation** of $Y$ given $X = x$ as the following:
 
 $$
 E[Y|X = x] = \left\{\begin{matrix}

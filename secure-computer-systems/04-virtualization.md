@@ -95,7 +95,7 @@ Control is transferred from VMM to VM via VMEntry \(which is called from VMLaunc
 
 The OS likes to manage the logical to physical address mappings, but in this case the OS is a guest OS and it does not have control of physical memory.
 
-We solve this by adding a layer of indirection. The OS will instead map to a **guest-physical** address in guest-physical address space. The VMM maps the guest physical adddresses to the physical addresses with a paging structure called **extended page tables** \(EPT\). Here's a diagram -
+We solve this by adding a layer of indirection. The OS will instead map to a **guest-physical** address in guest-physical address space. The VMM maps the guest physical addresses to the physical addresses with a paging structure called **extended page tables** \(EPT\). Here's a diagram -
 
 ![](https://assets.omscs.io/secure-computer-systems/images/module4/module4/guest-physical.png)
 

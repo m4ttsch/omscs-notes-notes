@@ -142,7 +142,7 @@ Recall that transport mode provides end to end traffic protection, while tunnel 
 ### Transport Mode
 Suppose a policy dictates that all traffic from `A` to `B` must be authenticated using HMAC with MD5 as the embedded hash function.
 
-`A`'s SPD stores this policy, and both `A` and `B` store an SA in their SADB containing the negotiated paramters for the policy. For example, `A`'s SA stores the secret key for HMAC and the SPI to index the SA in `B`'s SADB.
+`A`'s SPD stores this policy, and both `A` and `B` store an SA in their SADB containing the negotiated parameters for the policy. For example, `A`'s SA stores the secret key for HMAC and the SPI to index the SA in `B`'s SADB.
 
 ![](https://assets.omscs.io/notes/AB73C33F-AAF8-47F3-BF2D-5D20241F8C30.png)
 

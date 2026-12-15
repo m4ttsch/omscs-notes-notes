@@ -108,7 +108,7 @@ Also understand the threat model and how much work they must do.
 * HRU result
 * Access control implementations in Unix, Linux, Windows
 * Setuid: Motivation and usage
-* Java accesss control \(Principals, Stack Introspection, and doPrivilege sections\). Really wants you to understand stack introspection and how it works. 
+* Java access control \(Principals, Stack Introspection, and doPrivilege sections\). Really wants you to understand stack introspection and how it works. 
 * Introduction to capabilities of Hydra.
 
 **DAC readings**
@@ -236,7 +236,7 @@ voice of a user. A vector of such feature values is computed when a user wants t
 is compared against a similar vector which is provided to the system when the user is enrolled
 by this system. Since feature values could change from one login to the next, the comparison
 is typically done by computing similarity between the feature vectors. For example, cosine or
-Euclidian distance may be computed between the points represented by the two vectors and if
+Euclidean distance may be computed between the points represented by the two vectors and if
 the distance is below a certain threshold, the user is allowed to log into the system. 
 
 **i.** Give an example of an attack that such an authentication scheme must consider.

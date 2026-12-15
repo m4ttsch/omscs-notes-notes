@@ -77,7 +77,7 @@ In BLP the **user label is a clearance** and the **object label is a classificat
 
 ### Access Rules
 
-**Read down rule \(or simple security\)** - A subject S can read an object O if the label of S \(their clearance\) dominates the label of O \(its classification\). This means that your sensitivty level must be greater than or equal the sensitivity level of the object, as well as your categories must be a superset. Categories being a superset is called **need to know**, if you don't have access to nuclear stuff you can't read nuclear stuff, you don't need to know.
+**Read down rule \(or simple security\)** - A subject S can read an object O if the label of S \(their clearance\) dominates the label of O \(its classification\). This means that your sensitivity level must be greater than or equal the sensitivity level of the object, as well as your categories must be a superset. Categories being a superset is called **need to know**, if you don't have access to nuclear stuff you can't read nuclear stuff, you don't need to know.
 
 **Write up rule \(or \* property\)** - A subject S can only write to an object O if O dominates S. This means a person with secret clearance can write into a top secret document \(or a secret document!\), but can't write to a confidential document.
 
@@ -127,7 +127,7 @@ Information flow starts with sensitive data. We track reads and writes to see wh
 
 BLP works in DoD/intelligence settings where there are clearances and classifications, but most companies aren't set up this way. MAC is still important in companies because they are trying to limit how certain information gets shared.
 
-Although there aren't clearances there are still roles. Devlopers, managers, QA, etc.
+Although there aren't clearances there are still roles. Developers, managers, QA, etc.
 
 Data might be public, proprietary, related to specific projects, limited to an application \(like a database\), there might be conflicts of interest or a desire to separate duties \(like compliance and sales departments\)
 
@@ -256,7 +256,7 @@ The policy is like the ACM for Clark-Wilson. It answers -
   * sequencing
   * separation-of-duty \(e.g., TP1 must exclude TP2\)
 
-The system is stateful, we need to be able to handle sequencing as well as separation of duty. The internal state tracks if one thing has happened before another thing so we can enfore sequencing. The system must remember who did a transaction so it can enforce separation of duty and prevent them from doing a prohibited transaction.
+The system is stateful, we need to be able to handle sequencing as well as separation of duty. The internal state tracks if one thing has happened before another thing so we can enforce sequencing. The system must remember who did a transaction so it can enforce separation of duty and prevent them from doing a prohibited transaction.
 
 ### Implementation
 

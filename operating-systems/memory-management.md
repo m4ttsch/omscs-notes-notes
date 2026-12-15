@@ -10,7 +10,7 @@ lecture: memory-management
 ## Memory Management: Goals
 Remember that one of the roles of the operating system is to manage the physical resources - in this case DRAM - on behalf of one or more executing processes.
 
-The operating system provides an address space to an executing process as a way from decoupling the physical memory from the memory that a process interacts with. Almost everything uses virtual addresses, and the operating system translates these address into physical addresses where the actual data is stored.
+The operating system provides an address space to an executing process as a way of decoupling the physical memory from the memory that a process interacts with. Almost everything uses virtual addresses, and the operating system translates these addresses into physical addresses where the actual data is stored.
 
 The range of the virtual addresses that are visible to a process can be much larger than the actual amount of physical memory behind the scenes. In order to manage the physical memory, the operating system must be able to allocate physical memory and also arbitrate how it is being accessed.
 
@@ -20,7 +20,7 @@ The range of the virtual addresses that are visible to a process can be much lar
 
 The virtual address space is subdivided into fixed-size segments called **pages**. The physical memory is divided into **page frames** of the same size. In terms of allocation, the operating system maps pages into page frames. In this type of **page-based memory management** the arbitration is done via **page tables**.
 
-Paging is not the only way to decouple the virtual and physical memories. Another approach is **segmentation**, or a **segment-based memory approach**. With segmentation, the allocation process doesn't use fixed-size pages, but rather more flexibly-sized segments that can be mapped to some regions in physical memory as well as swapped in and out of physical memory. Arbitration of accesses uses **segment registers** that are typical supported on modern hardware.
+Paging is not the only way to decouple the virtual and physical memories. Another approach is **segmentation**, or a **segment-based memory approach**. With segmentation, the allocation process doesn't use fixed-size pages, but rather more flexibly-sized segments that can be mapped to some regions in physical memory as well as swapped in and out of physical memory. Arbitration of accesses uses **segment registers** that are typically supported on modern hardware.
 
 Paging is the dominant memory management mechanism used in modern operating systems.
 
@@ -33,7 +33,7 @@ If there is an issue, the MMU can generate a **fault**. A fault can signal that 
 
 Another way that hardware supports memory management is by assigning designated registers to help with the memory translation process. For instance, registers can point to the currently active page table in a page-based memory system. In a segmentation system, the registers may point to the base address, the size of the segment and the total numbers of segments.
 
-Since the memory address translation happens on every memory reference, most MMU incorporate a small cache of virtual/physical address translations. This is a called the **translation lookaside buffer** (TLB). This buffer makes the entire translation process a lot faster.
+Since the memory address translation happens on every memory reference, most MMUs incorporate a small cache of virtual/physical address translations. This is called the **translation lookaside buffer** (TLB). This buffer makes the entire translation process a lot faster.
 
 Finally, the actual translation of the physical address from the virtual address is done by the hardware. While the operating system maintains page tables which are necessary for the translation process; however, the actual hardware performs it. This implies that the hardware dictates what type of memory management modes are available, be they page-based or segment-based.
 
@@ -64,7 +64,7 @@ If a process hasn't used some of its memory pages for a long time, it is possibl
 
 In order to detect this, page table entries also have a number of bits that give the memory management system some more information about the validity of the access. For instance, if the page is in memory and the mapping is valid, its valid bit will be 1. Otherwise, it will be 0.
 
-If the MMU sees that this bit is 0 when an access is occurring, it will raise a fault and trap to the operating system. The OS has to decide if the access should permitted, and if so, where the page is located and where it should be brought into DRAM.
+If the MMU sees that this bit is 0 when an access is occurring, it will raise a fault and trap to the operating system. The OS has to decide if the access should be permitted, and if so, where the page is located and where it should be brought into DRAM.
 
 Ultimately, if the access is granted, there will be a new page mapping that is reestablished after access is granted. This is because it is unlikely the physical address will exist at the exact same PFN + offset as before.
 
@@ -91,7 +91,7 @@ The MMU uses the page table entry not just to perform the address translation, b
 
 If this happens, then the CPU will place an error code on the stack of the kernel, and it will generate a trap into the OS kernel, which will in turn invoke the **page fault handler**. This handler determines the action to take based on the error code and the faulting address.
 
-Pieces of information in the error code will include whether or not the page was not present and needs to be brought in from disk or perhaps there is some sort of permission protection that was violated and that is why the page access if forbidden.
+Pieces of information in the error code will include whether or not the page was not present and needs to be brought in from disk or perhaps there is some sort of permission protection that was violated and that is why the page access is forbidden.
 
 On x86 platforms, the error code is generated from some of the flags in the page table entry and the faulting address is stored in the **CR2 register**.
 
@@ -115,7 +115,7 @@ We don't really design flat page tables anymore. Instead, we now use a more hier
 
 The outer level is referred to as a **page table directory**. Its elements are not pointers to individual page frames, but rather pointers to page tables themselves.
 
-The inner level has proper page tables that actually to point to page frames in physical memory. Their entries have the page frame number and all the protection bits for the physical addresses that are represented by the corresponding virtual addresses.
+The inner level has proper page tables that actually point to page frames in physical memory. Their entries have the page frame number and all the protection bits for the physical addresses that are represented by the corresponding virtual addresses.
 
 The internal page tables exist only for those virtual memory regions that are actually valid. Any holes in the virtual memory space will result in lack of internal page tables.
 
@@ -158,13 +158,13 @@ In the simple, single-level page table design, a memory reference requires two m
 
 In the four-level page table, we will need to perform four memory accesses to navigate through the page table entries before we can actually perform our physical memory reference. Obviously, this is slow!
 
-The standard technique to avoid these accesses to memory is to use a **page table cache**. On most architectures, the MMU integrates a hardware cache used for address translations. This cache is called the **translation lookaside buffer** (TLB). On each address translation, the TLB cache is first referenced, and if the results address can be generated from the lookup we can bypass all of the page table navigation. If we have a TLB miss, of course, we still need to perform the actual full lookup.
+The standard technique to avoid these accesses to memory is to use a **page table cache**. On most architectures, the MMU integrates a hardware cache used for address translations. This cache is called the **translation lookaside buffer** (TLB). On each address translation, the TLB cache is first referenced, and if the resulting address can be generated from the lookup we can bypass all of the page table navigation. If we have a TLB miss, of course, we still need to perform the actual full lookup.
 
 In addition to the proper address translation, the TLB entries will contain all of the necessary protection/validity bits to ensure that the access is correct, and the MMU will generate a fault if needed.
 
 Even a small number of addresses cached in TLB can result in a high TLB hit rate because we usually have a high temporal and spatial locality in memory references.
 
-On modern x86 platforms, there is a 64-entry data TLB and 128-entry instruction TLB per core, as well as a shared 512-entry shared second-level TLB.
+On modern x86 platforms, there is a 64-entry data TLB and 128-entry instruction TLB per core, as well as a shared 512-entry second-level TLB.
 
 ## Inverted Page Tables
 Standard page tables serve to map virtual memory to physical memory on a per process basis. Each process has its own page table, so the total amount of virtual memory "available" in the system is proportional to the amount of physical memory times the number of processes currently in the system.
@@ -207,7 +207,7 @@ One benefit of larger pages is that more bits are used for the offset, so fewer 
 
 Larger pages means fewer page table entries, smaller page tables, and more TLB hits.
 
-The downside of the larger pages is the actual page size. If a large memory page is not densely populated, there will be larger unused gaps within the page itself, which will leads to wasted memory in pages, also known as **internal fragmentation**.
+The downside of the larger pages is the actual page size. If a large memory page is not densely populated, there will be larger unused gaps within the page itself, which will lead to wasted memory in pages, also known as **internal fragmentation**.
 
 Different system/hardware combinations may support different page sizes. For example, Solaris 10 on SPARC machines supports 8KB, 4MB, and 2GB.
 
@@ -216,12 +216,12 @@ Memory allocation incorporates mechanisms to decide what are the physical pages 
 
 **Kernel level allocators** are responsible for allocating pages for the kernel and also for certain static state of processes when they are created - the code, the stack and so forth. In addition, the kernel level allocators are responsible for keeping track of the free memory that is available in the system.
 
-**User level allocators** are used for dynamic process state - the heap. This is memory this is dynamically allocated during the process's execution. The basic interface for these allocators includes `malloc`  and `free`. These calls request some amount of memory from kernel's free pages and then ultimately release it when they are done.
+**User level allocators** are used for dynamic process state - the heap. This is memory that is dynamically allocated during the process's execution. The basic interface for these allocators includes `malloc`  and `free`. These calls request some amount of memory from kernel's free pages and then ultimately release it when they are done.
 
 Once the kernel allocates some memory through a `malloc` call, the kernel is no longer involved in the management of that memory. That memory is now under the purview of the user level allocator.
 
 ## Memory Allocation Challenges
-Consider a page-based memory management system that needs to manage 16 page frames. This system takes requests for 2 or 4 pages frames at a time and is currently facing one request for two page frames, and three requests for four page frames. The frames must be allocated contiguously for a given request.
+Consider a page-based memory management system that needs to manage 16 page frames. This system takes requests for 2 or 4 page frames at a time and is currently facing one request for two page frames, and three requests for four page frames. The frames must be allocated contiguously for a given request.
 
 ![](https://assets.omscs.io/notes/FF84D314-D11E-4B0D-9883-5A4B95B81696.png)
 
@@ -241,7 +241,7 @@ Perhaps we can do better, using the following allocation strategy.
 
 ![](https://assets.omscs.io/notes/9E026C20-E04E-4CE6-B31F-F4EB073272EA.png)
 
-Now when the free request comes in, the first two frames are again freed. However, because of the way that we have laid out our memory, we now have four *contiguous* free frames. Now a new request for four pages can granted successfully.
+Now when the free request comes in, the first two frames are again freed. However, because of the way that we have laid out our memory, we now have four *contiguous* free frames. Now a new request for four pages can be granted successfully.
 
 In summary, an allocator must allocate memory in such a way that it can coalesce free page frames when that memory is no longer in use in order to limit external fragmentation.
 
@@ -262,7 +262,7 @@ Fragmentation definitely still exists in the buddy allocator, but on free, one c
 
 This buddy checking step can continue up the tree, aggregating as much as possible. For example, imagine requesting 1 memory unit above, and then freeing it. We would have to subdivide the chunks all the way down to 1, but then could build them all the way back up to 64 on free.
 
-The reason that the chunks are powers of two is so that the addresses of budding only differs by one bit. For example, if my buddy and I are both 4 units long, and my starting address is 0x000, my buddy's starting address will be 0x100. This helps make computation easier.
+The reason that the chunks are powers of two is so that the addresses of buddies only differs by one bit. For example, if my buddy and I are both 4 units long, and my starting address is 0x000, my buddy's starting address will be 0x100. This helps make computation easier.
 
 Because the buddy allocator has granularity of powers of two, there will be some internal fragmentation using the buddy allocator. This is a problem because there are a lot of data structures in the Linux kernel that are not close to powers of 2 in size. For example, the task struct used to represent processes/threads is 1.7Kb.
 
@@ -273,9 +273,9 @@ Thankfully, we can leverage the **slab allocator**. The slab allocator builds cu
 The benefit of the slab allocator is that internal fragmentation is avoided. The entities being allocated in the slab are the exact size of the objects being stored in them. External fragmentation isn't really an issue either. Since each entry can store an object of a given size, and only objects of a given size will be stored, there will never be any un-fillable gaps in the slab.
 
 ## Demand Paging
-Since the physical memory is much smaller than the addressable virtual memory, allocated pages don't always have to present in physical memory. Instead, the backing physical page frame can be repeatedly saved and stored to and from some secondary storage, like disk.
+Since the physical memory is much smaller than the addressable virtual memory, allocated pages don't always have to be present in physical memory. Instead, the backing physical page frame can be repeatedly saved and stored to and from some secondary storage, like disk.
 
-This process is knowing as **paging** or **demand paging**. In this process, pages are **swapped** from DRAM to a secondary storage device like a disk, where the reside on a special swap partition.
+This process is known as **paging** or **demand paging**. In this process, pages are **swapped** from DRAM to a secondary storage device like a disk, where they reside on a special swap partition.
 
 When a page is not present in memory, it has its present bit in the paging table entry set to 0. When there is a reference to that page, then the MMU will raise an exception - a page fault - and that will cause a trap into the kernel.
 
@@ -287,7 +287,7 @@ At that point, control is handed back to the process that issued this reference,
 
 ![](https://assets.omscs.io/notes/76DE9169-A186-412A-B18C-EBD53058BB3A.png)
 
-We may require a page to be constantly present in memory, or maintain its original physical address throughout its lifetime. We will have to **pin** the page. In order words, we disable swapping. This is useful when the CPU is interacting with devices that support direct memory access, and therefore don't pass through the MMU.
+We may require a page to be constantly present in memory, or maintain its original physical address throughout its lifetime. We will have to **pin** the page. In other words, we disable swapping. This is useful when the CPU is interacting with devices that support direct memory access, and therefore don't pass through the MMU.
 
 ## Page Replacement
 ###### When should pages be swapped out of main memory and onto disk?

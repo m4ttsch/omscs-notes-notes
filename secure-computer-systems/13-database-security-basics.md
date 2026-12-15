@@ -40,13 +40,13 @@ REVOKE SELECT on TABLE from Manager
 
 These statements do things like allow/remove the ability to create tables and allow/remove the ability to run `SELECT` queries.
 
-When we revoke it cascades, so if you revoke from someone who propogated the role, the people who got the role from the person you just revoked will also lose permissions. The last statement made will cascade in the above example.
+When we revoke it cascades, so if you revoke from someone who propagated the role, the people who got the role from the person you just revoked will also lose permissions. The last statement made will cascade in the above example.
 
 ### admin vs. grant option
 
 The admin option is like giving ownership access rights. They can revoke rights to someone who is granted rights. In this case rights that are granted will not cascade on revocation.
 
-The grant option simply allows propogation and revocation to those who you granted to. If your permissions are revoked it will cascade.
+The grant option simply allows propagation and revocation to those who you granted to. If your permissions are revoked it will cascade.
 
 ## Stored Procedures and Views
 
@@ -56,7 +56,7 @@ Stored procedures are like applications that get run on the database. These appl
 
 Users can have permissions of either definer or invoker.
 
-* **Definer**: The user can run the stored procedure without actually posessing the needed permissions to perform the various operations.
+* **Definer**: The user can run the stored procedure without actually possessing the needed permissions to perform the various operations.
 * **Invoker**: The user needs whatever permissions the procedure uses to operate on the underlying table.
 
 ### Virtual Databases or Views

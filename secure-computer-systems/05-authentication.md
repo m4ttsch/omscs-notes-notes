@@ -160,7 +160,7 @@ The different feature vectors we need to try aren't just all possible feature ve
 
 Then we calculate the expected value assuming that the attacker chooses their guesses with the highest probabilities first.
 
-A formula is given, I really reccomend having a solid grasp on the lectures. But the amount of notation was a bit much and I thought it better to give my intuition.
+A formula is given, I really recommend having a solid grasp on the lectures. But the amount of notation was a bit much and I thought it better to give my intuition.
 
 An example is given where we calculate the hardening entropy for a special case using the derived formula, but it would be easier to just use the definition of entropy in this particular case because it is just picking out a password from random bitstrings of a given length, an example from the beginning of the module.
 

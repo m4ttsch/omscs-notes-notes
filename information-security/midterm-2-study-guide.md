@@ -1073,7 +1073,7 @@ The disadvantages of locating a honeypot in an internal network are:
 - a) It has little or no ability to trap internal attackers and it cannot detect a misconfigured firewall.
 - b) If it is compromised, it can attack other internal systems and its location requires the outer firewall to permit traffic through its filters.
 - c) It puts more load on the external firewall and on the resources of the internal system.
-- d) It leads to honey files, which are malicous byproducts of the prolonged use of the honeypot.
+- d) It leads to honey files, which are malicious byproducts of the prolonged use of the honeypot.
 - e) It leads to a honey do list, which can ruin a Saturday.
 
 <details>

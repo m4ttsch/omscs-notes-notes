@@ -95,7 +95,7 @@ Lets go through an example for a source of type `staff_t` and an object of type 
 * Inheritance
   * Child processes inherit parent's type and subdirectories inherit from parent directory.
 * Transition
-  * Transistion is similar to `setuid`, you can transfer between types when executing a file. For example, `staff_t` can transition to `mount_t` by executing a binary with type `mount_exec_t`.
+  * Transition is similar to `setuid`, you can transfer between types when executing a file. For example, `staff_t` can transition to `mount_t` by executing a binary with type `mount_exec_t`.
 * Override
   * No specific override rules. Each access must be explicitly granted.
 
